@@ -6,7 +6,7 @@
 /*   By: fernfern <fernfern@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:03:33 by fernfern          #+#    #+#             */
-/*   Updated: 2026/12/12 14:27:11 by fernfern         ###   ########.fr       */
+/*   Updated: 2026/12/12 20:09:23 by fernfern         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,25 +18,75 @@
 # include <string.h>
 # include <stdlib.h>
 # include <unistd.h>
+# include <pthread.h>
+# include <sys/time.h>
+
+typedef struct s_data		t_data;
+typedef struct s_coder		t_coder;
+typedef struct s_dongle		t_dongle;
+typedef struct s_heap_node	t_heap_node;
 
 typedef enum e_scheduler
 {
 	FIFO,
-	EDF,
+	EDF
 }	t_scheduler;
+
+typedef struct s_heap_node
+{
+	int		coder_id;
+	long	priority;
+}			t_heap_node;
+
+typedef struct s_dongle
+{
+	int				idx;
+	int				in_use;
+	long			available_at;
+	long			ticket_counter;
+	int				heap_size;
+	t_data			*data;
+	t_heap_node		*heap;
+	pthread_mutex_t	mutex;
+	pthread_cond_t	cond;
+}					t_dongle;
+
+typedef struct s_coder
+{
+	int				id;
+	long			last_compile_start;
+	int				compile_count;
+	t_dongle		*left_dongle;
+	t_dongle		*right_dongle;
+	t_data			*data;
+	pthread_t		thread;
+	pthread_mutex_t	mutex;
+}					t_coder;
 
 typedef struct s_data
 {
-	int			number_of_coders;
-	long		time_to_burnout;
-	long		time_to_compile;
-	long		time_to_debug;
-	long		time_to_refactor;
-	int			number_of_compiles_required;
-	long		dongle_cooldown;
-	t_scheduler	scheduler;
-}				t_data;
+	int				number_of_coders;
+	long			time_to_burnout;
+	long			time_to_compile;
+	long			time_to_debug;
+	long			time_to_refactor;
+	int				number_of_compiles_required;
+	long			dongle_cooldown;
+	long			start_time;
+	int				sim_ended;
+	int				init_mutex;
+	int				init_dongle;
+	int				init_coder;
+	t_scheduler		scheduler;
+	t_coder			*coder;
+	t_dongle		*dongle;
+	pthread_t		monitor_thread;
+	pthread_mutex_t	state_mutex;
+	pthread_mutex_t	print_mutex;
+}					t_data;
 
-int	parse_args(int ac, char **av, t_data *data);
+int		parse_args(int ac, char **av, t_data *data);
+int		init_simulation(t_data *data);
+void	cleanup_simulation(t_data *data);
 
 #endif
