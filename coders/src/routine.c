@@ -6,13 +6,12 @@
 /*   By: fernfern <fernfern@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:33:00 by fernfern          #+#    #+#             */
-/*   Updated: 2026/12/13 16:51:21 by fernfern         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:26:05 by fernfern         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-/* 1. Hacer que pares pidan 1o rigth y los impares left */
 static int	acquire_dongles(t_coder *coder)
 {
 	if (coder->data->number_of_coders == 1)
@@ -42,7 +41,6 @@ static int	acquire_dongles(t_coder *coder)
 	return (1);
 }
 
-/* 2. Acción de compilar con su logica interna, recibe coder */
 static void	compile_action(t_coder *coder)
 {
 	pthread_mutex_lock(&coder->mutex);
@@ -57,7 +55,6 @@ static void	compile_action(t_coder *coder)
 	release_dongle(coder, coder->right_dongle);
 }
 
-/* 3. Debug and refactor y logica interna, recibe coder */
 static void	debug_and_refactor(t_coder *coder)
 {
 	if (sim_has_ended(coder->data))
@@ -70,7 +67,6 @@ static void	debug_and_refactor(t_coder *coder)
 	precise_sleep(coder->data->time_to_refactor, coder->data);
 }
 
-/* 4. Rutina del coder recibe arg*/
 void	*coder_routine(void *arg)
 {
 	t_coder	*coder;

@@ -68,3 +68,17 @@ para gestionar colas de espera
 
 - NO LEAKS
 
+
+## PARAMETROS DE ENTRADA:
+
+./codexion 4 800 200 200 100 5 50 edf
+argv[0]: ./codexion
+argv[1]: number_of_coders           (entero > 0)
+argv[2]: time_to_burnout            (entero >= 0 o > 0)
+argv[3]: time_to_compile            (entero >= 0)
+argv[4]: time_to_debug              (entero >= 0)
+argv[5]: time_to_refactor           (entero >= 0)
+argv[6]: number_of_compiles_required (entero > 0)
+argv[7]: dongle_cooldown            (entero >= 0)
+argv[8]: scheduler                  ("fifo" o "edf")
+

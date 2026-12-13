@@ -6,13 +6,12 @@
 /*   By: fernfern <fernfern@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 17:26:14 by fernfern          #+#    #+#             */
-/*   Updated: 2026/12/13 18:02:13 by fernfern         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:25:31 by fernfern         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-/* 1. Chequeo del burnout del coder */
 static int	check_coder_burnout(t_coder *coder)
 {
 	long	elapsed;
@@ -36,7 +35,6 @@ static int	check_coder_burnout(t_coder *coder)
 	return (0);
 }
 
-/* 2. Chequeo si terminaron las compilaciones */
 static int	check_all_compiled(t_data *data)
 {
 	int	i;
@@ -58,7 +56,6 @@ static int	check_all_compiled(t_data *data)
 	return (1);
 }
 
-/* 3. Rutina del monitor */
 void	*monitor_routine(void *arg)
 {
 	t_data	*data;

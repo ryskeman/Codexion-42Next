@@ -6,13 +6,12 @@
 /*   By: fernfern <fernfern@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/13 11:33:17 by fernfern          #+#    #+#             */
-/*   Updated: 2026/12/13 14:25:59 by fernfern         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:25:49 by fernfern         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-/* 1. Calcula la prioridad con el que el coder entra en la cola del dongle */
 static long	get_priority(t_coder *coder, t_dongle *dongle)
 {
 	long	deadline;
@@ -25,7 +24,6 @@ static long	get_priority(t_coder *coder, t_dongle *dongle)
 	return (deadline);
 }
 
-/* 2. Mantiene al hilo dormido mientras la simulación siga activa*/
 static void	wait_for_turn(t_coder *coder, t_dongle *dongle)
 {
 	struct timespec	ts;
@@ -47,7 +45,6 @@ static void	wait_for_turn(t_coder *coder, t_dongle *dongle)
 	}
 }
 
-/* 3. Funcion para coger un dongle siguiendo logica */
 int	take_dongle(t_coder *coder, t_dongle *dongle)
 {
 	pthread_mutex_lock(&dongle->mutex);
@@ -64,7 +61,6 @@ int	take_dongle(t_coder *coder, t_dongle *dongle)
 	return (1);
 }
 
-/* 4. Función para devolver el dongle siguiendo la logica */
 void	release_dongle(t_coder *coder, t_dongle *dongle)
 {
 	pthread_mutex_lock(&dongle->mutex);
