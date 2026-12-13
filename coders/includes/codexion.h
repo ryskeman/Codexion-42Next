@@ -6,7 +6,7 @@
 /*   By: fernfern <fernfern@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:03:33 by fernfern          #+#    #+#             */
-/*   Updated: 2026/12/13 16:52:15 by fernfern         ###   ########.fr       */
+/*   Updated: 2026/12/13 18:07:39 by fernfern         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -96,6 +96,9 @@ void	set_sim_ended(t_data *data);
 void	precise_sleep(long duration_ms, t_data *data);
 void	print_status(t_coder *coder, const char *status);
 
+/* codexion.c */
+void	wake_all_dongles(t_data *data);
+
 /* heap.c */
 void	heap_push(t_dongle *dongle, int coder_id, long priority);
 void	heap_remove_coder(t_dongle *dongle, int coder_id);
@@ -106,5 +109,8 @@ void	release_dongle(t_coder *coder, t_dongle *dongle);
 
 /* routine.c */
 void	*coder_routine(void *arg);
+
+/* monitor.c */
+void	*monitor_routine(void *arg);
 
 #endif

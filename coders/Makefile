@@ -16,7 +16,8 @@ SRC =	codexion.c \
 		utils.c \
 		heap.c \
 		dongles.c \
-		routine.c
+		routine.c \
+		monitor.c
 
 SRCS = $(addprefix $(SRC_DIR)/, $(SRC))
 OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)
