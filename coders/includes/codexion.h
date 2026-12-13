@@ -6,7 +6,7 @@
 /*   By: fernfern <fernfern@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 12:03:33 by fernfern          #+#    #+#             */
-/*   Updated: 2026/12/12 20:09:23 by fernfern         ###   ########.fr       */
+/*   Updated: 2026/12/13 00:47:11 by fernfern         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,5 +88,16 @@ typedef struct s_data
 int		parse_args(int ac, char **av, t_data *data);
 int		init_simulation(t_data *data);
 void	cleanup_simulation(t_data *data);
+
+/* utils.c */
+long	get_time_ms(void);
+int		sim_has_ended(t_data *data);
+void	set_sim_ended(t_data *data);
+void	precise_sleep(long duration_ms, t_data *data);
+void	print_status(t_coder *coder, const char *status);
+
+/* heap.c */
+void	heap_push(t_dongle *dongle, int coder_id, long priority);
+void	heap_remove_coder(t_dongle *dongle, int coder_id);
 
 #endif

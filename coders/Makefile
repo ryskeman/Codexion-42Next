@@ -12,7 +12,9 @@ OBJ_DIR = objs
 SRC =	codexion.c \
 		parse.c \
 		init.c \
-		cleanup.c
+		cleanup.c \
+		utils.c \
+		heap.c 
 
 SRCS = $(addprefix $(SRC_DIR)/, $(SRC))
 OBJS = $(SRCS:$(SRC_DIR)/%.c=$(OBJ_DIR)/%.o)

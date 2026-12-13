@@ -6,14 +6,12 @@
 /*   By: fernfern <fernfern@student.42madrid.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/12 16:42:11 by fernfern          #+#    #+#             */
-/*   Updated: 2026/12/12 20:19:09 by fernfern         ###   ########.fr       */
+/*   Updated: 2026/12/13 01:13:25 by fernfern         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "codexion.h"
 
-/* DESTRUIR Y LIBERAR EN ORDEN INVERSO AL ENTRADO */
-/* 1. Limpiar data de los coders */
 static void	cleanup_coders(t_data *data)
 {
 	int	i;
@@ -30,7 +28,6 @@ static void	cleanup_coders(t_data *data)
 	data->coder = NULL;
 }
 
-/* 2. Limpiar data de los dongles */
 static void	cleanup_dongles(t_data *data)
 {
 	int	i;
@@ -49,7 +46,6 @@ static void	cleanup_dongles(t_data *data)
 	data->dongle = NULL;
 }
 
-/* 3. Limpiar data de los mutex */
 static void	cleanup_mutex(t_data *data)
 {
 	if (data->init_mutex >= 1)
@@ -58,7 +54,6 @@ static void	cleanup_mutex(t_data *data)
 		pthread_mutex_destroy(&data->print_mutex);
 }
 
-/* 4. Limpiar simulación */
 void	cleanup_simulation(t_data *data)
 {
 	cleanup_coders(data);
